@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Copilot Sunset Theme
 @namespace    github.com/ismailkorkmaz1905/copilot-theme
-@version      2.0.0
+@version      2.0.1
 @description  Personal color theme for Microsoft 365 Copilot web. Sunset palette: peach and magenta by day, neon pink and teal on deep purple by night. Figtree, tabular numbers.
 @author       ismailkorkmaz1905
 @license      MIT
@@ -13,7 +13,8 @@
 
 @var color lt-canvas   "Light - page background"   #FFF4EE
 @var color lt-surface  "Light - cards / panels"    #FFFFFF
-@var color lt-surface2 "Light - hover / subtle"    #FFE6DC
+@var color lt-side     "Light - sidebar"           #FFEAE0
+@var color lt-surface2 "Light - hover / subtle"    #FFDCCD
 @var color lt-border   "Light - borders"           #F5CFC4
 @var color lt-text     "Light - text"              #24112E
 @var color lt-text2    "Light - secondary text"    #6E4F72
@@ -23,6 +24,7 @@
 
 @var color dk-canvas   "Dark - page background"    #140B24
 @var color dk-surface  "Dark - cards / panels"     #1E1233
+@var color dk-side     "Dark - sidebar"            #1B0F30
 @var color dk-surface2 "Dark - hover / subtle"     #2A1A45
 @var color dk-border   "Dark - borders"            #3A2659
 @var color dk-text     "Dark - text"               #F6EAF5
@@ -54,7 +56,7 @@
   if mode == "dark" {
     :root, .fui-FluentProvider {
       color-scheme: dark !important;
-      --rw-canvas: dk-canvas;
+      --rw-canvas: dk-canvas; --rw-side: dk-side;
       --rw-surface: dk-surface;
       --rw-surface2: dk-surface2;
       --rw-border: dk-border;
@@ -68,7 +70,7 @@
   } else {
     :root, .fui-FluentProvider {
       color-scheme: light !important;
-      --rw-canvas: lt-canvas;
+      --rw-canvas: lt-canvas; --rw-side: lt-side;
       --rw-surface: lt-surface;
       --rw-surface2: lt-surface2;
       --rw-border: lt-border;
@@ -84,7 +86,7 @@
     @media (prefers-color-scheme: dark) {
       :root, .fui-FluentProvider {
         color-scheme: dark !important;
-        --rw-canvas: dk-canvas;
+        --rw-canvas: dk-canvas; --rw-side: dk-side;
         --rw-surface: dk-surface;
         --rw-surface2: dk-surface2;
         --rw-border: dk-border;
@@ -108,24 +110,24 @@
     --colorNeutralBackground1: var(--rw-canvas) !important;
     --colorNeutralBackground1Hover: var(--rw-surface2) !important;
     --colorNeutralBackground1Pressed: var(--rw-surface2) !important;
-    --colorNeutralBackground1Selected: var(--rw-surface2) !important;
-    --colorNeutralBackground2: var(--rw-canvas) !important;
+    --colorNeutralBackground1Selected: var(--rw-surface) !important;
+    --colorNeutralBackground2: var(--rw-side) !important;
     --colorNeutralBackground2Hover: var(--rw-surface2) !important;
     --colorNeutralBackground2Pressed: var(--rw-surface2) !important;
     --colorNeutralBackground2Selected: var(--rw-surface2) !important;
-    --colorNeutralBackground3: var(--rw-canvas) !important;
+    --colorNeutralBackground3: var(--rw-side) !important;
     --colorNeutralBackground3Hover: var(--rw-surface2) !important;
     --colorNeutralBackground3Selected: var(--rw-surface2) !important;
-    --colorNeutralBackground4: var(--rw-canvas) !important;
-    --colorNeutralBackground5: var(--rw-canvas) !important;
-    --colorNeutralBackground6: var(--rw-canvas) !important;
+    --colorNeutralBackground4: var(--rw-side) !important;
+    --colorNeutralBackground5: var(--rw-side) !important;
+    --colorNeutralBackground6: var(--rw-side) !important;
     --colorNeutralCardBackground: var(--rw-surface) !important;
     --colorNeutralCardBackgroundHover: var(--rw-surface2) !important;
     --colorSubtleBackgroundHover: var(--rw-surface2) !important;
     --colorSubtleBackgroundPressed: var(--rw-surface2) !important;
     --colorSubtleBackgroundSelected: var(--rw-surface2) !important;
     --colorTransparentBackgroundHover: var(--rw-surface2) !important;
-    --colorNeutralBackgroundStatic: var(--rw-surface) !important;
+    --colorNeutralBackgroundStatic: var(--rw-accent) !important;
     --colorNeutralBackgroundAlpha: var(--rw-surface) !important;
     --colorNeutralBackgroundAlpha2: var(--rw-surface) !important;
     --colorNeutralBackgroundInverted: var(--rw-accent) !important;
