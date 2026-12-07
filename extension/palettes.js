@@ -25,10 +25,10 @@ function ctVarsBlock(scheme, accent) {
     : `color-mix(in srgb, ${accent} 75%, white)`;
   const onAccent = scheme === 'light' ? '#FFFFFF' : b.canvas;
   return `color-scheme: ${scheme} !important;
-  --rw-canvas: ${b.canvas}; --rw-side: ${b.side}; --rw-surface: ${b.surface};
-  --rw-surface2: ${b.surface2}; --rw-border: ${b.border}; --rw-text: ${b.text};
-  --rw-text2: ${b.text2}; --rw-bubble: ${b.bubble};
-  --rw-accent: ${accent}; --rw-accent-h: ${hover}; --rw-on-accent: ${onAccent};`;
+  --rw-canvas: ${b.canvas} !important; --rw-side: ${b.side} !important; --rw-surface: ${b.surface} !important;
+  --rw-surface2: ${b.surface2} !important; --rw-border: ${b.border} !important; --rw-text: ${b.text} !important;
+  --rw-text2: ${b.text2} !important; --rw-bubble: ${b.bubble} !important;
+  --rw-accent: ${accent} !important; --rw-accent-h: ${hover} !important; --rw-on-accent: ${onAccent} !important;`;
 }
 
 function ctAccentFor(settings, scheme) {
@@ -39,7 +39,7 @@ function ctAccentFor(settings, scheme) {
 function ctVariablesCss(settings) {
   const sel = ':root, .fui-FluentProvider';
   const common = `${sel} {
-  --radius: 16px;
+  --radius: 16px !important;
   --ui-font: 'CT Figtree', 'Figtree', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   --mono-font: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
 }\n`;
