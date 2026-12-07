@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { width: 260px; margin: 0; padding: 14px; font: 13px/1.4 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  background: #F2FAFA; color: #0F2A33; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.title { font-weight: 600; font-size: 14px; }
+section { background: #fff; border: 1px solid #C7E2E2; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+.label { color: #4B6770; font-size: 12px; margin-bottom: 6px; }
+.seg { display: flex; background: #E4F3F3; border-radius: 8px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 6px 0; border-radius: 6px; font: inherit; color: inherit; cursor: pointer; }
+.seg button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 8px; }
+.swatches button { aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.swatches button.on { outline: 2px solid #0F2A33; outline-offset: 2px; }
+.custom { display: flex; align-items: center; gap: 8px; color: #4B6770; cursor: pointer; }
+.custom input { width: 28px; height: 22px; border: 0; padding: 0; background: none; cursor: pointer; }
+.custom.on { color: #0F2A33; font-weight: 600; }
+footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #4B6770; }
+.link { border: 0; background: none; color: #0A7E8C; cursor: pointer; padding: 0; font: inherit; }
+.switch { position: relative; width: 36px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; background: #C7E2E2; border-radius: 20px; cursor: pointer; transition: .15s; }
+.switch span::before { content: ''; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .15s; }
+.switch input:checked + span { background: #0A7E8C; }
+.switch input:checked + span::before { transform: translateX(16px); }
+.off section { opacity: .45; pointer-events: none; }

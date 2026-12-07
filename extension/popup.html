@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>
+    <span class="title">Copilot Theme</span>
+    <label class="switch"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+  <section>
+    <div class="label">Mode</div>
+    <div class="seg" id="mode">
+      <button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">System</button>
+    </div>
+  </section>
+  <section>
+    <div class="label">Accent</div>
+    <div class="swatches" id="accent"></div>
+    <label class="custom"><input type="color" id="custom"> Custom color</label>
+  </section>
+  <footer><button id="check" class="link">Check for theme updates</button><span id="status"></span></footer>
+  <script src="palettes.js"></script>
+  <script src="popup.js"></script>
+</body></html>

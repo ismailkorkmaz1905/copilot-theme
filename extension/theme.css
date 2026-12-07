@@ -1,0 +1,132 @@
+/* theme-version: 1 */
+/* Copilot Theme rules. Colors come from --rw-* variables set by the extension. */
+:root,
+.fui-FluentProvider {
+/* surfaces */
+/* Copilot paints its main area with Background1, so it gets the page color */
+  --colorNeutralBackground1: var(--rw-canvas) !important;
+  --colorNeutralBackground1Hover: var(--rw-surface2) !important;
+  --colorNeutralBackground1Pressed: var(--rw-surface2) !important;
+  --colorNeutralBackground1Selected: var(--rw-surface) !important;
+  --colorNeutralBackground2: var(--rw-side) !important;
+  --colorNeutralBackground2Hover: var(--rw-surface2) !important;
+  --colorNeutralBackground2Pressed: var(--rw-surface2) !important;
+  --colorNeutralBackground2Selected: var(--rw-surface2) !important;
+  --colorNeutralBackground3: var(--rw-side) !important;
+  --colorNeutralBackground3Hover: var(--rw-surface2) !important;
+  --colorNeutralBackground3Selected: var(--rw-surface2) !important;
+  --colorNeutralBackground4: var(--rw-side) !important;
+  --colorNeutralBackground5: var(--rw-side) !important;
+  --colorNeutralBackground6: var(--rw-side) !important;
+  --colorNeutralCardBackground: var(--rw-surface) !important;
+  --colorNeutralCardBackgroundHover: var(--rw-surface2) !important;
+  --colorSubtleBackgroundHover: var(--rw-surface2) !important;
+  --colorSubtleBackgroundPressed: var(--rw-surface2) !important;
+  --colorSubtleBackgroundSelected: var(--rw-surface2) !important;
+  --colorTransparentBackgroundHover: var(--rw-surface2) !important;
+  --colorNeutralBackgroundStatic: var(--rw-accent) !important;
+  --colorNeutralBackgroundAlpha: var(--rw-surface) !important;
+  --colorNeutralBackgroundAlpha2: var(--rw-surface) !important;
+  --colorNeutralBackgroundInverted: var(--rw-accent) !important;
+  --colorNeutralForegroundInverted: var(--rw-on-accent) !important;
+  --colorNeutralForegroundStaticInverted: var(--rw-on-accent) !important;
+/* text */
+  --colorNeutralForeground1: var(--rw-text) !important;
+  --colorNeutralForeground1Hover: var(--rw-text) !important;
+  --colorNeutralForeground2: var(--rw-text) !important;
+  --colorNeutralForeground2Hover: var(--rw-text) !important;
+  --colorNeutralForeground3: var(--rw-text2) !important;
+  --colorNeutralForeground4: var(--rw-text2) !important;
+  --colorNeutralForeground2BrandHover: var(--rw-accent) !important;
+  --colorNeutralForeground2BrandSelected: var(--rw-accent) !important;
+  --colorNeutralForeground3BrandHover: var(--rw-accent) !important;
+  --colorNeutralForeground3BrandSelected: var(--rw-accent) !important;
+  --colorNeutralForegroundOnBrand: var(--rw-on-accent) !important;
+/* borders */
+  --colorNeutralStroke1: var(--rw-border) !important;
+  --colorNeutralStroke1Hover: var(--rw-text2) !important;
+  --colorNeutralStroke2: var(--rw-border) !important;
+  --colorNeutralStroke3: var(--rw-border) !important;
+  --colorNeutralStrokeAccessible: var(--rw-text2) !important;
+/* accent (Fluent "brand") */
+  --colorBrandBackground: var(--rw-accent) !important;
+  --colorBrandBackgroundHover: var(--rw-accent-h) !important;
+  --colorBrandBackgroundPressed: var(--rw-accent-h) !important;
+  --colorBrandBackgroundSelected: var(--rw-accent-h) !important;
+  --colorBrandBackground2: var(--rw-bubble) !important;
+  --colorCompoundBrandBackground: var(--rw-accent) !important;
+  --colorCompoundBrandBackgroundHover: var(--rw-accent-h) !important;
+  --colorCompoundBrandForeground1: var(--rw-accent) !important;
+  --colorCompoundBrandStroke: var(--rw-accent) !important;
+  --colorBrandForeground1: var(--rw-accent) !important;
+  --colorBrandForeground2: var(--rw-accent-h) !important;
+  --colorBrandForegroundLink: var(--rw-accent) !important;
+  --colorBrandForegroundLinkHover: var(--rw-accent-h) !important;
+  --colorBrandStroke1: var(--rw-accent) !important;
+  --colorStrokeFocus2: var(--rw-accent) !important;
+/* shape and type */
+  --borderRadiusMedium: calc(var(--radius) * 0.6) !important;
+  --borderRadiusLarge: var(--radius) !important;
+  --borderRadiusXLarge: calc(var(--radius) * 1.4) !important;
+  --fontFamilyBase: var(--ui-font) !important;
+  --fontFamilyMonospace: var(--mono-font) !important;
+  --fontFamilyNumeric: var(--mono-font) !important;
+}
+html,
+body {
+  background: var(--rw-canvas) !important;
+  color: var(--rw-text);
+}
+body,
+body *:not(code):not(pre):not(pre *):not(kbd):not(samp):not(i):not([class*="icon"i]):not([data-icon-name]) {
+  font-family: var(--ui-font) !important;
+}
+::selection {
+  background: var(--rw-accent);
+  color: var(--rw-on-accent);
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--mono-font) !important;
+}
+pre {
+  background: var(--rw-surface2) !important;
+  border: 1px solid var(--rw-border) !important;
+  border-radius: var(--radius) !important;
+}
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+  border-color: var(--rw-border) !important;
+}
+table td {
+  font-family: var(--ui-font);
+}
+table th {
+  background: var(--rw-surface2) !important;
+}
+* {
+  scrollbar-color: var(--rw-border) transparent;
+  scrollbar-width: thin;
+}
+div:has(> textarea),
+div:has(> [contenteditable="true"]),
+div:has(> div > textarea),
+div:has(> div > [contenteditable="true"]) {
+  background-color: var(--rw-surface) !important;
+  color: var(--rw-text) !important;
+}
+textarea,
+[contenteditable="true"] {
+  background-color: transparent !important;
+  color: var(--rw-text) !important;
+}
+[data-testid*="user-message"i],
+[data-content="user-message"],
+[class*="userMessage"i] {
+  background: var(--rw-bubble) !important;
+  color: var(--rw-text) !important;
+  border-radius: var(--radius) !important;
+}

@@ -7,7 +7,15 @@ Turquoise on cool white by day, turquoise on deep navy by night.
 
 *Preview is a mockup, not a screenshot.*
 
-## Install
+## Chrome / Edge extension (recommended)
+A small extension in `extension/` does the same without Stylus: a toolbar popup with Light / Dark / System, accent swatches and a custom color. Changes apply instantly. Theme rules (`extension/theme.css`) refresh from this repo every 6 hours; bump `theme-version` when changing them.
+
+1. Download this repo (Code > Download ZIP) and extract it.
+2. Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**.
+3. **Load unpacked** and pick the `extension` folder.
+4. Pin the extension and open Copilot.
+
+## Stylus user style (alternative)
 1. Install the Stylus extension in Edge or Chrome.
 2. Open: https://raw.githubusercontent.com/ismailkorkmaz1905/copilot-theme/main/copilot-sunset.user.css
 3. Click **Install style**. Stylus checks this URL for updates automatically.
