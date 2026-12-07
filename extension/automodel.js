@@ -12,6 +12,43 @@
   let running = false;
   const attempts = {};  // route -> tries, so a missing menu item can't cause a click loop
 
+
+  const PROVIDER = [[/opus|sonnet|haiku|fable|claude/i, 'anthropic'], [/gpt|o\d/i, 'openai']];
+  const visible = e => e.offsetParent !== null || e.getClientRects().length > 0;
+  const items = () => [...document.querySelectorAll(ITEM_SEL)].filter(visible);
+
+  // Copilot's menu has top-level entries such as "Auto", "Opus 5.5 Anthropic", "GPT OpenAI";
+  // a provider entry opens a submenu with the actual models. Walk at most 3 levels.
+  async function choose(picker, want) {
+    const provider = (PROVIDER.find(([re]) => re.test(want)) || [])[1];
+    const clicked = new Set();
+    for (let level = 0; level < 3; level++) {
+      let pick = null;
+      for (let j = 0; j < 20 && !pick; j++) {
+        await sleep(100);
+        const list = items().filter(e => !clicked.has(e));
+        const exact = list.filter(e => norm(e.innerText).toLowerCase() === want);
+        const radios = list.filter(e => /radio|option/.test(e.getAttribute('role')) && norm(e.innerText).toLowerCase().startsWith(want));
+        const contains = list.filter(e => norm(e.innerText).toLowerCase().includes(want));
+        const byProvider = provider ? list.filter(e => norm(e.innerText).toLowerCase().includes(provider)) : [];
+        pick = exact[0] || radios[0] || contains[0] || byProvider[0] || null;
+      }
+      if (!pick) break;
+      clicked.add(pick);
+      pick.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+      pick.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+      pick.click();
+      await sleep(300);
+      if (norm(picker.innerText).toLowerCase().startsWith(want)) {
+        // Close the menu if a submenu left it open.
+        if (items().length) document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return true;
+      }
+    }
+    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    return false;
+  }
+
   function findPicker() {
     const cands = document.querySelectorAll('button, [role="button"], [role="combobox"]');
     for (const el of cands) {
@@ -34,15 +71,7 @@
           const want = preferred.toLowerCase();
           if (norm(picker.innerText).toLowerCase().startsWith(want)) { doneFor = route; return; }
           picker.click();
-          let item = null;
-          for (let j = 0; j < 20 && !item; j++) {   // wait up to ~2 s for the menu
-            await sleep(100);
-            item = [...document.querySelectorAll(ITEM_SEL)]
-              .filter(e => norm(e.innerText).toLowerCase().includes(want))
-              .sort((a, b) => norm(a.innerText).length - norm(b.innerText).length)[0] || null;
-          }
-          if (item) item.click();
-          else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+          await choose(picker, want);
           doneFor = route;
           return;
         }
