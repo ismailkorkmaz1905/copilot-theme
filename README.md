@@ -15,6 +15,9 @@ Peach and magenta by day, neon pink and teal on deep purple by night.
 ## Options
 Stylus menu > gear icon next to the style:
 - **Mode**: Light (default), Dark, or Follow Windows
+- **Accent**: Neon pink (default), Ocean teal, Sunset orange, Night purple, or Custom
+
+![accent presets](preview-accents.png)
 - Every color has its own color picker
 
 ## How it works
