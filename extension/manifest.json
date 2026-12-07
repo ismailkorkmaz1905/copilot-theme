@@ -1,25 +1,51 @@
 {
   "manifest_version": 3,
   "name": "Copilot Theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Personal color theme for Microsoft 365 Copilot web.",
-  "permissions": ["storage", "alarms"],
-  "host_permissions": ["https://raw.githubusercontent.com/*"],
-  "background": { "service_worker": "background.js" },
-  "action": { "default_popup": "popup.html", "default_title": "Copilot Theme" },
-  "icons": { "128": "icon.png" },
-  "content_scripts": [{
-    "matches": [
-      "https://copilot.cloud.microsoft/*",
-      "https://m365.cloud.microsoft/*",
-      "https://www.microsoft365.com/chat*"
-    ],
-    "js": ["palettes.js", "content.js"],
-    "run_at": "document_start",
-    "all_frames": true
-  }],
-  "web_accessible_resources": [{
-    "resources": ["fonts/Figtree.ttf"],
-    "matches": ["https://copilot.cloud.microsoft/*", "https://m365.cloud.microsoft/*", "https://www.microsoft365.com/*"]
-  }]
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Copilot Theme"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://copilot.cloud.microsoft/*",
+        "https://m365.cloud.microsoft/*",
+        "https://www.microsoft365.com/chat*"
+      ],
+      "js": [
+        "palettes.js",
+        "content.js",
+        "automodel.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Figtree.ttf"
+      ],
+      "matches": [
+        "https://copilot.cloud.microsoft/*",
+        "https://m365.cloud.microsoft/*",
+        "https://www.microsoft365.com/*"
+      ]
+    }
+  ]
 }

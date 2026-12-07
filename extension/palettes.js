@@ -1,5 +1,5 @@
 // Shared by content script and popup.
-const CT_DEFAULTS = { enabled: true, mode: 'light', accent: 'turquoise', custom: '#0A7E8C' };
+const CT_DEFAULTS = { enabled: true, mode: 'light', accent: 'turquoise', custom: '#0A7E8C', autoModel: 'Opus 5.5' };
 
 const CT_BASE = {
   light: { canvas: '#F2FAFA', side: '#E4F3F3', surface: '#FFFFFF', surface2: '#D4ECEC', border: '#C7E2E2',
