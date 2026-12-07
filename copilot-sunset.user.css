@@ -1,8 +1,8 @@
 /* ==UserStyle==
-@name         Copilot Sunset Theme
+@name         Copilot Turquoise Theme
 @namespace    github.com/ismailkorkmaz1905/copilot-theme
-@version      2.1.0
-@description  Personal color theme for Microsoft 365 Copilot web. Sunset palette: peach and magenta by day, neon pink and teal on deep purple by night. Figtree, tabular numbers.
+@version      2.2.0
+@description  Personal color theme for Microsoft 365 Copilot web. Turquoise on cool white by day, on deep navy by night. Figtree, tabular numbers.
 @author       ismailkorkmaz1905
 @license      MIT
 @homepageURL  https://github.com/ismailkorkmaz1905/copilot-theme
@@ -10,40 +10,38 @@
 @preprocessor stylus
 
 @var select mode "Mode" ["m_light:Light*", "m_dark:Dark", "m_auto:Follow Windows"]
-@var select accent "Accent" ["a_pink:Neon pink*", "a_teal:Ocean teal", "a_orange:Sunset orange", "a_purple:Night purple", "a_custom:Custom (use the color pickers)"]
+@var select accent "Accent" ["a_base:Turquoise (color pickers)*", "a_pink:Neon pink", "a_orange:Sunset orange", "a_purple:Night purple"]
 
-@var color lt-canvas   "Light - page background"   #FFF4EE
+@var color lt-canvas   "Light - page background"   #F2FAFA
 @var color lt-surface  "Light - cards / panels"    #FFFFFF
-@var color lt-side     "Light - sidebar"           #FFEAE0
-@var color lt-surface2 "Light - hover / subtle"    #FFDCCD
-@var color lt-border   "Light - borders"           #F5CFC4
-@var color lt-text     "Light - text"              #24112E
-@var color lt-text2    "Light - secondary text"    #6E4F72
-@var color lt-accent   "Light - accent"            #CC1F69
-@var color lt-accent-h "Light - accent hover"      #A8155A
-@var color lt-bubble   "Light - your message bubble" #DDF6F4
+@var color lt-side     "Light - sidebar"           #E4F3F3
+@var color lt-surface2 "Light - hover / subtle"    #D4ECEC
+@var color lt-border   "Light - borders"           #C7E2E2
+@var color lt-text     "Light - text"              #0F2A33
+@var color lt-text2    "Light - secondary text"    #4B6770
+@var color lt-accent   "Light - accent"            #0A7E8C
+@var color lt-accent-h "Light - accent hover"      #076570
+@var color lt-bubble   "Light - your message bubble" #D9F2F3
 
-@var color dk-canvas   "Dark - page background"    #140B24
-@var color dk-surface  "Dark - cards / panels"     #1E1233
-@var color dk-side     "Dark - sidebar"            #1B0F30
-@var color dk-surface2 "Dark - hover / subtle"     #2A1A45
-@var color dk-border   "Dark - borders"            #3A2659
-@var color dk-text     "Dark - text"               #F6EAF5
-@var color dk-text2    "Dark - secondary text"     #B9A3C9
-@var color dk-accent   "Dark - accent"             #FF5FAE
-@var color dk-accent-h "Dark - accent hover"       #FF85C2
-@var color dk-bubble   "Dark - your message bubble" #103C47
+@var color dk-canvas   "Dark - page background"    #0B1420
+@var color dk-surface  "Dark - cards / panels"     #122030
+@var color dk-side     "Dark - sidebar"            #0E1A28
+@var color dk-surface2 "Dark - hover / subtle"     #1A2C40
+@var color dk-border   "Dark - borders"            #24384F
+@var color dk-text     "Dark - text"               #E8F4F6
+@var color dk-text2    "Dark - secondary text"     #9DB6BF
+@var color dk-accent   "Dark - accent"             #30D5C8
+@var color dk-accent-h "Dark - accent hover"       #6BE5DE
+@var color dk-bubble   "Dark - your message bubble" #12343C
 
 @var number radius     "Card corner radius" [16, 0, 24, 1, "px"]
 ==/UserStyle== */
 
 /* ---------- Accent presets (override the accent color pickers) ---------- */
-lt-accent = accent == "a_teal" ? #0B7C7C : accent == "a_orange" ? #B93D0A : accent == "a_purple" ? #7034D6 : lt-accent
-lt-accent-h = accent == "a_teal" ? #08605F : accent == "a_orange" ? #962F06 : accent == "a_purple" ? #5A24B5 : lt-accent-h
-dk-accent = accent == "a_teal" ? #2EE6D6 : accent == "a_orange" ? #FF9F43 : accent == "a_purple" ? #B98CFF : dk-accent
-dk-accent-h = accent == "a_teal" ? #6FF0E4 : accent == "a_orange" ? #FFB972 : accent == "a_purple" ? #CDAEFF : dk-accent-h
-lt-bubble = accent == "a_teal" ? #FFE3EE : lt-bubble
-dk-bubble = accent == "a_teal" ? #3A1838 : dk-bubble
+lt-accent = accent == "a_pink" ? #CC1F69 : accent == "a_orange" ? #B93D0A : accent == "a_purple" ? #7034D6 : lt-accent
+lt-accent-h = accent == "a_pink" ? #A8155A : accent == "a_orange" ? #962F06 : accent == "a_purple" ? #5A24B5 : lt-accent-h
+dk-accent = accent == "a_pink" ? #FF5FAE : accent == "a_orange" ? #FF9F43 : accent == "a_purple" ? #B98CFF : dk-accent
+dk-accent-h = accent == "a_pink" ? #FF85C2 : accent == "a_orange" ? #FFB972 : accent == "a_purple" ? #CDAEFF : dk-accent-h
 
 @-moz-document url-prefix("https://m365.cloud.microsoft/"), url-prefix("https://www.microsoft365.com/chat"), url-prefix("https://copilot.cloud.microsoft/") {
 

@@ -1,7 +1,7 @@
-# Copilot Sunset Theme
+# Copilot Turquoise Theme
 
 A personal [Stylus](https://add0n.com/stylus.html) user style for Microsoft 365 Copilot web (copilot.cloud.microsoft, m365.cloud.microsoft).
-Peach and magenta by day, neon pink and teal on deep purple by night.
+Turquoise on cool white by day, turquoise on deep navy by night.
 
 ![preview](preview.png)
 
@@ -15,9 +15,7 @@ Peach and magenta by day, neon pink and teal on deep purple by night.
 ## Options
 Stylus menu > gear icon next to the style:
 - **Mode**: Light (default), Dark, or Follow Windows
-- **Accent**: Neon pink (default), Ocean teal, Sunset orange, Night purple, or Custom
-
-![accent presets](preview-accents.png)
+- **Accent**: Turquoise (default, uses the color pickers), Neon pink, Sunset orange, Night purple
 - Every color has its own color picker
 
 ## How it works
