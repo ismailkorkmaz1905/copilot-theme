@@ -43,12 +43,21 @@ async function showVersionState() {
       return notice(`v${onDisk} is on disk but v${running} is still running. Click the reload arrow on Copilot Theme in <b>chrome://extensions</b>, then reload Copilot.`);
     }
   } catch (e) {}
-  const { latestVersion, themeCss = '' } = await chrome.storage.local.get(['latestVersion', 'themeCss']);
-  const rules = (themeCss.match(/theme-version:\s*(\d+)/) || [])[1] || '?';
+  const st = await chrome.storage.local.get(['latestVersion', 'themeCss', 'remoteStyles', 'stylesUpdatedAt', 'stylesCheckedAt']);
+  const rules = Number(((st.themeCss || '').match(/theme-version:\s*(\d+)/) || [])[1] || 0);
   $('status').textContent = 'Styles v' + rules;
-  if (latestVersion && newer(latestVersion, running)) {
-    notice(`You are on v${running}. v${latestVersion} is available: <a href="${ZIP}" target="_blank">download</a>, copy its <b>extension</b> folder over your current one, then click the reload arrow in <b>chrome://extensions</b>.`);
-  } else notice('');
+  $('status').title = st.stylesCheckedAt ? 'Checked GitHub ' + new Date(st.stylesCheckedAt).toLocaleString() : '';
+  const msgs = [];
+  if (st.latestVersion && newer(st.latestVersion, running)) {
+    msgs.push(`<b>Extension:</b> you are on v${running}, v${st.latestVersion} is available. <a href="${ZIP}" target="_blank">Download</a>, copy its <b>extension</b> folder over your current one, then click the reload arrow in <b>chrome://extensions</b>.`);
+  }
+  if (st.remoteStyles && st.remoteStyles > rules) {
+    msgs.push(`<b>Styles:</b> GitHub has v${st.remoteStyles} but v${rules} is in use. Click <b>Check for updates</b>; if it stays, GitHub may be blocked on this network.`);
+  }
+  notice(msgs.join('<br><br>'));
+  const recent = st.stylesUpdatedAt && Date.now() - st.stylesUpdatedAt < 24 * 3600e3;
+  $('fresh').hidden = !(recent && !msgs.length);
+  if (recent) $('fresh').textContent = `Styles updated to v${rules} on ${new Date(st.stylesUpdatedAt).toLocaleString()}. Reload Copilot if it looks unchanged.`;
 }
 showVersionState();
 chrome.runtime.sendMessage('ct-check', () => showVersionState());   // quiet check on open

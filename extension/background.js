@@ -16,8 +16,9 @@ async function checkRemote() {
     if (!res.ok) return;
     const css = await res.text();
     const { themeCss = '' } = await chrome.storage.local.get('themeCss');
+    await chrome.storage.local.set({ remoteStyles: versionOf(css), stylesCheckedAt: Date.now() });
     if (css.includes('--rw-') && versionOf(css) > versionOf(themeCss)) {
-      await chrome.storage.local.set({ themeCss: css, updatedAt: Date.now() });
+      await chrome.storage.local.set({ themeCss: css, stylesUpdatedAt: Date.now() });
     }
   } catch (e) { /* offline: keep current rules */ }
   try {
