@@ -1,6 +1,7 @@
 // Theme rules ship with the extension (theme.css) and are refreshed from GitHub,
 // so style fixes arrive without reinstalling. Only CSS is downloaded, never code.
 const REMOTE = 'https://raw.githubusercontent.com/ismailkorkmaz1905/copilot-theme/main/extension/theme.css';
+const REMOTE_MANIFEST = 'https://raw.githubusercontent.com/ismailkorkmaz1905/copilot-theme/main/extension/manifest.json';
 const versionOf = css => Number((css.match(/theme-version:\s*(\d+)/) || [])[1] || 0);
 
 async function loadBundled() {
@@ -19,6 +20,13 @@ async function checkRemote() {
       await chrome.storage.local.set({ themeCss: css, updatedAt: Date.now() });
     }
   } catch (e) { /* offline: keep current rules */ }
+  try {
+    const res = await fetch(REMOTE_MANIFEST, { cache: 'no-store' });
+    if (res.ok) {
+      const { version } = await res.json();
+      if (version) await chrome.storage.local.set({ latestVersion: version, checkedAt: Date.now() });
+    }
+  } catch (e) { /* offline */ }
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
