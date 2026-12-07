@@ -2,10 +2,8 @@
 const CT_DEFAULTS = { enabled: true, mode: 'light', accent: 'turquoise', custom: '#0A7E8C', autoModel: 'Opus 5.5' };
 
 const CT_BASE = {
-  light: { canvas: '#F2FAFA', side: '#E4F3F3', surface: '#FFFFFF', surface2: '#D4ECEC', border: '#C7E2E2',
-           text: '#0F2A33', text2: '#4B6770', bubble: '#D9F2F3' },
-  dark:  { canvas: '#0B1420', side: '#0E1A28', surface: '#122030', surface2: '#1A2C40', border: '#24384F',
-           text: '#E8F4F6', text2: '#9DB6BF', bubble: '#12343C' }
+  light: { text: '#16212B', text2: '#53616C' },
+  dark:  { text: '#E9EEF2', text2: '#9AA8B3' }
 };
 
 // [light accent, dark accent]
@@ -18,17 +16,27 @@ const CT_ACCENTS = {
   purple:    { label: 'Purple',    light: '#7034D6', dark: '#B98CFF' }
 };
 
+// Backgrounds, borders and the message bubble are tinted with the accent,
+// so picking another accent recolors the whole page, not only buttons and links.
 function ctVarsBlock(scheme, accent) {
   const b = CT_BASE[scheme];
-  const hover = scheme === 'light'
-    ? `color-mix(in srgb, ${accent} 82%, black)`
-    : `color-mix(in srgb, ${accent} 75%, white)`;
-  const onAccent = scheme === 'light' ? '#FFFFFF' : b.canvas;
-  return `color-scheme: ${scheme} !important;
-  --rw-canvas: ${b.canvas} !important; --rw-side: ${b.side} !important; --rw-surface: ${b.surface} !important;
-  --rw-surface2: ${b.surface2} !important; --rw-border: ${b.border} !important; --rw-text: ${b.text} !important;
-  --rw-text2: ${b.text2} !important; --rw-bubble: ${b.bubble} !important;
-  --rw-accent: ${accent} !important; --rw-accent-h: ${hover} !important; --rw-on-accent: ${onAccent} !important;`;
+  const mix = (pct, base) => `color-mix(in srgb, ${accent} ${pct}%, ${base})`;
+  const light = scheme === 'light';
+  const bg = light ? '#FFFFFF' : '#0A0F17';
+  const v = {
+    canvas:   light ? mix(4, bg)  : mix(5, bg),
+    side:     light ? mix(9, bg)  : mix(8, bg),
+    surface:  light ? '#FFFFFF'   : mix(11, bg),
+    surface2: light ? mix(16, bg) : mix(18, bg),
+    border:   light ? mix(22, bg) : mix(26, bg),
+    bubble:   light ? mix(14, bg) : mix(24, bg),
+    text: b.text, text2: b.text2,
+    accent,
+    'accent-h': light ? `color-mix(in srgb, ${accent} 82%, black)` : `color-mix(in srgb, ${accent} 75%, white)`,
+    'on-accent': light ? '#FFFFFF' : '#0A0F17'
+  };
+  return `color-scheme: ${scheme} !important;\n` +
+    Object.entries(v).map(([k, val]) => `  --rw-${k}: ${val} !important;`).join('\n');
 }
 
 function ctAccentFor(settings, scheme) {
