@@ -40,7 +40,14 @@ async function mergeSeeds() {
     const have = new Set(prompts.map(p => p.id).filter(Boolean));
     const titles = new Set(prompts.map(p => p.title));
     const add = CT_SEED_PROMPTS.filter(p => !seenSeeds.includes(p.id) && !have.has(p.id) && !titles.has(p.title));
-    if (add.length) await chrome.storage.local.set({ prompts: [...prompts, ...add] });
+    // A newer revision of a default prompt replaces the old one, unless the user edited it.
+    let changed = add.length > 0;
+    const updated = prompts.map(p => {
+      const seed = CT_SEED_PROMPTS.find(x => x.id && x.id === p.id);
+      if (seed && !p.edited && (seed.rev || 1) > (p.rev || 1)) { changed = true; return { ...seed }; }
+      return p;
+    });
+    if (changed) await chrome.storage.local.set({ prompts: [...updated, ...add] });
   }
   await chrome.storage.local.set({ seenSeeds: [...new Set([...seenSeeds, ...ids])] });
 }

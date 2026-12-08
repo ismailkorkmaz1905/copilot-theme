@@ -42,18 +42,15 @@ Cite the source (email, chat, file) for each point.`
   },
   {
     id: 'meeting-notes-from-transcript',
+    rev: 2,
     title: 'Meeting notes from transcript',
-    text: `Goal: Turn the meeting transcript I paste below into client-ready meeting notes.
-Context: The notes go to the client by email. A freeform summary is not acceptable. Talk to me in Turkish; the email itself is English.
-Source: Only the transcript below. Speaker labels can be wrong (shared meeting-room accounts, auto labels): flag doubtful attributions to me. If the transcript looks partial, say so before drafting.
+    text: `Goal: Prepare meeting notes from the meeting transcript I paste below.
+Context: Follow MEETING-NOTES.md in this project's files exactly: sources, analysis rules, email format, Smartsheet reconciliation and the checklist. Read the whole file before you start. If you cannot find MEETING-NOTES.md, tell me and stop.
+Source: The transcript below.
 Expectations:
-1. Group by topic, not chronology. Drop small talk. Keep names, codes, quantities and dates exact.
-2. Per topic, separate facts, decisions, open questions and pending validations. A decision only when clearly agreed; suggestions are open questions.
-3. Action items table: Owner | Action | Due date | Status. Only clear commitments, each starting with a verb, no duplicates. Owner only if explicitly assigned or accepted, else "Pending". Due date only if stated or clearly calculable from the meeting date, else "To be confirmed". Status "Open".
-4. Key risks / notes: only risks raised or clearly implied.
-5. Email layout: "Subject: Meeting Notes - {title} ({date})", a short greeting and thank-you line, the notes, the action table, risks, a closing line and "Kind regards," with my first name. Give it as rendered HTML in the chat with inline styles and bordered tables, no font-family, no signature block. Do not create an Outlook draft.
-6. After the email, in Turkish: a checklist of what I should double-check before sending (guessed owners, "Pending" owners, statements that open or close an option for the client), and any decisions worth adding to the project log.
-Do not invent anything that is not in the transcript.
+1. Draft the client email exactly as MEETING-NOTES.md describes.
+2. Then ask me for the latest Smartsheet export as MEETING-NOTES.md describes, and after I paste it, give me the Smartsheet updates in its paste-ready format.
+3. Finish with the Turkish checklist from MEETING-NOTES.md.
 
 Transcript:
 `

@@ -16,8 +16,8 @@ function render() {
     const row = $('row').content.firstElementChild.cloneNode(true);
     const title = row.querySelector('.title'), text = row.querySelector('.text');
     title.value = p.title; text.value = p.text;
-    title.oninput = () => { p.title = title.value; save(); };
-    text.oninput = () => { p.text = text.value; save(); };
+    title.oninput = () => { p.title = title.value; p.edited = true; save(); };
+    text.oninput = () => { p.text = text.value; p.edited = true; save(); };
     row.querySelector('.del').onclick = () => {
       if (!confirm(`Delete "${p.title || 'Untitled'}"?`)) return;
       prompts.splice(i, 1); save(); render();
