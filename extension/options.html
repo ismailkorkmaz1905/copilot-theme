@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Copilot Theme - Prompts</title><link rel="stylesheet" href="options.css"></head>
+<body>
+  <main>
+    <header>
+      <h1>Prompt library</h1>
+      <div class="actions">
+        <button id="add" class="primary">+ New prompt</button>
+      </div>
+    </header>
+    <p class="hint">These appear under the <b>Prompts</b> button on Copilot's message box. One click inserts the text. Changes save automatically.</p>
+    <div id="list"></div>
+    <footer>
+      <button id="export" class="link">Export</button>
+      <label class="link">Import<input type="file" id="import" accept="application/json" hidden></label>
+      <button id="reset" class="link danger">Restore default prompts</button>
+      <span id="saved"></span>
+    </footer>
+  </main>
+  <template id="row">
+    <section class="card">
+      <div class="top">
+        <input class="title" placeholder="Title">
+        <div class="tools">
+          <button class="up" title="Move up">&uarr;</button>
+          <button class="down" title="Move down">&darr;</button>
+          <button class="del" title="Delete">Delete</button>
+        </div>
+      </div>
+      <textarea class="text" rows="8" placeholder="Prompt text"></textarea>
+    </section>
+  </template>
+  <script src="prompts-seed.js"></script>
+  <script src="options.js"></script>
+</body></html>

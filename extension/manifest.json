@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Copilot Theme",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Personal color theme for Microsoft 365 Copilot web.",
   "permissions": [
     "storage",
@@ -30,7 +30,9 @@
       "js": [
         "palettes.js",
         "content.js",
-        "automodel.js"
+        "automodel.js",
+        "prompts-seed.js",
+        "prompts.js"
       ],
       "run_at": "document_start",
       "all_frames": true
@@ -47,5 +49,6 @@
         "https://www.microsoft365.com/*"
       ]
     }
-  ]
+  ],
+  "options_page": "options.html"
 }

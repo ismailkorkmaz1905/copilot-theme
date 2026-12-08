@@ -38,5 +38,6 @@ chrome.runtime.onInstalled.addListener(async () => {
 chrome.runtime.onStartup.addListener(checkRemote);
 chrome.alarms.onAlarm.addListener(a => { if (a.name === 'ct-update') checkRemote(); });
 chrome.runtime.onMessage.addListener((msg, _s, reply) => {
+  if (msg === 'ct-open-prompts') { chrome.runtime.openOptionsPage(); return; }
   if (msg === 'ct-check') { checkRemote().then(() => reply(true)); return true; }
 });

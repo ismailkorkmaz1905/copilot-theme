@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #F2FAFA; color: #16212B; font: 14px/1.45 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 32px 20px 60px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 22px; margin: 0; }
+.hint { color: #53616C; margin: 8px 0 20px; }
+.card { background: #fff; border: 1px solid #C7E2E2; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.top { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.title { flex: 1; font: 600 15px/1.3 inherit; border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; background: #F2FAFA; color: inherit; }
+.title:focus, .text:focus { outline: none; border-color: #0A7E8C; }
+.text { width: 100%; resize: vertical; border: 1px solid #DDEBEB; border-radius: 10px; padding: 10px; font: 13px/1.5 'Cascadia Mono', Consolas, monospace; color: inherit; background: #FBFEFE; }
+.tools button { border: 1px solid #C7E2E2; background: #fff; border-radius: 8px; padding: 4px 9px; cursor: pointer; color: inherit; font: inherit; }
+.tools .del:hover { border-color: #B3261E; color: #B3261E; }
+.primary { border: 0; background: #0A7E8C; color: #fff; border-radius: 10px; padding: 8px 14px; font: 600 14px inherit; cursor: pointer; }
+footer { display: flex; gap: 18px; align-items: center; margin-top: 8px; color: #53616C; }
+.link { border: 0; background: none; color: #0A7E8C; cursor: pointer; font: inherit; padding: 0; }
+.link.danger { color: #B3261E; }
+#saved { margin-left: auto; font-size: 12px; }

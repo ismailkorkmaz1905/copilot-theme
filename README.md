@@ -8,7 +8,7 @@ Turquoise on cool white by day, turquoise on deep navy by night.
 *Preview is a mockup, not a screenshot.*
 
 ## Chrome / Edge extension (recommended)
-A small extension in `extension/` does the same without Stylus: a toolbar popup with Light / Dark / System, accent swatches, a custom color, and an option that picks your preferred model (default Opus 5.5) whenever Copilot opens or a new chat starts. Changes apply instantly. Theme rules (`extension/theme.css`) refresh from this repo every 6 hours; bump `theme-version` when changing them.
+A small extension in `extension/` does the same without Stylus: a toolbar popup with Light / Dark / System, accent swatches, a custom color, an option that picks your preferred model (default Opus 5.5) whenever Copilot opens or a new chat starts, and a prompt library: a **Prompts** button on each message box inserts a saved prompt in one click (edit them under Manage prompts; export/import as JSON). Changes apply instantly. Theme rules (`extension/theme.css`) refresh from this repo every 6 hours; bump `theme-version` when changing them.
 
 1. Download this repo (Code > Download ZIP) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**.
