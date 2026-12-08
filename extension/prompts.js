@@ -22,8 +22,17 @@
     color: var(--rw-accent, #0A7E8C); font: inherit; padding: 8px 10px 4px; margin-top: 4px; cursor: pointer; }
   .ct-pl-empty { padding: 10px; color: var(--rw-text2, #666); }`;
 
+  // Only real message boxes get the button, not editable answer cards such as email drafts.
+  // A message box has a placeholder/label like "Message Copilot" or a microphone button next to it.
+  function isComposer(ed) {
+    const hint = ['placeholder', 'aria-placeholder', 'data-placeholder', 'aria-label']
+      .map(a => ed.getAttribute(a) || '').join(' ');
+    if (/message|ask|task|prompt|chat|create|anything|reply/i.test(hint)) return true;
+    const box = boxOf(ed);
+    return !!box?.querySelector('button[aria-label*="mic" i], button[aria-label*="dictat" i], button[aria-label*="voice" i], button[title*="dictat" i]');
+  }
   const editors = () => [...document.querySelectorAll('[contenteditable="true"], textarea')]
-    .filter(e => e.offsetParent !== null && e.getBoundingClientRect().width > 200);
+    .filter(e => e.offsetParent !== null && e.getBoundingClientRect().width > 200 && isComposer(e));
 
   // The message box is the first ancestor of the editor that paints a background.
   function boxOf(ed) {

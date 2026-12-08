@@ -1,4 +1,4 @@
-/* theme-version: 2 */
+/* theme-version: 3 */
 /* Copilot Theme rules. Colors come from --rw-* variables set by the extension. */
 :root,
 .fui-FluentProvider {
@@ -111,13 +111,6 @@ table th {
   scrollbar-color: var(--rw-border) transparent;
   scrollbar-width: thin;
 }
-div:has(> textarea),
-div:has(> [contenteditable="true"]),
-div:has(> div > textarea),
-div:has(> div > [contenteditable="true"]) {
-  background-color: var(--rw-surface) !important;
-  color: var(--rw-text) !important;
-}
 textarea,
 [contenteditable="true"] {
   background-color: transparent !important;
@@ -140,9 +133,14 @@ textarea,
 }
 [data-ct-composer] [contenteditable="true"],
 [data-ct-composer] textarea,
-[data-ct-composer] [placeholder] {
+[data-ct-composer] [placeholder],
+[data-ct-composer] :is(p, li, ol, ul, span, div, h1, h2, h3, h4, td, th, strong, em, b, i, label) {
   color: var(--rw-text) !important;
 }
+[data-ct-composer] a { color: var(--rw-accent) !important; }
+/* Editable answer cards (email drafts) fade out at the bottom with a dark gradient */
+[data-ct-composer] [class*="fade" i],
+[data-ct-composer] [class*="gradient" i] { background: linear-gradient(transparent, var(--rw-surface)) !important; }
 
 /* Selected tabs (Recent / Outputs / Home / Code): keep text readable on the pill */
 [role="tab"][aria-selected="true"],
