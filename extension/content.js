@@ -17,9 +17,17 @@
 
   // Keep our styles last in <html> so they win over the page's own styles.
   function attach() {
+    if (inFrame && !frameFix.isConnected) root.appendChild(frameFix);
     for (const el of [font, vars, rules]) if (el.parentNode !== root || root.lastElementChild !== rules) root.appendChild(el);
   }
-  function detach() { for (const el of [font, vars, rules]) el.remove(); }
+  function detach() { for (const el of [font, vars, rules, frameFix]) el.remove(); }
+
+  // Inside embedded frames (e.g. Copilot's HTML preview card) Copilot sets the text color
+  // from its own theme; force the theme's text color so it stays readable on our background.
+  const inFrame = window !== window.top;
+  const frameFix = document.createElement('style');
+  frameFix.id = 'ct-frame';
+  frameFix.textContent = 'html, body { color: var(--rw-text) !important; background: transparent !important; }';
 
   let settings = { ...CT_DEFAULTS };
   function render() {
