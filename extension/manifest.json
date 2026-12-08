@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Copilot Theme",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "description": "Personal color theme for Microsoft 365 Copilot web.",
   "permissions": [
     "storage",

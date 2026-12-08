@@ -57,14 +57,16 @@ Transcript:
   },
   {
     id: 'draft-a-reply',
+    rev: 2,
     title: 'Draft a reply',
     text: `Goal: Draft a reply to this email.
-Context: Professional, friendly and short. Clear next steps.
+Context: Professional, friendly and short. Clear next steps. Follow the "Emails" rules in OPERATING-MANUAL.md in this project's files.
 Source: The email I have open or reference below.
 Expectations:
 - Answer every question in the email; if I need to confirm something, leave a [placeholder].
 - Restate agreed actions with owners and dates.
 - No more than 150 words unless the email needs more.
-- Give me the subject line and the body only.`
+- Output: the subject line, then the body as rendered HTML in this chat, ready to copy into Outlook. Inline styles only, no font-family or font-size, no signature block.
+- Do NOT create an Outlook draft and do not save anything to my mailbox.`
   }
 ];

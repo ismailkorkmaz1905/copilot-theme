@@ -54,12 +54,16 @@
       return;
     }
     // Rich editors (Lexical etc.) listen for real input events; insertText goes through them.
+    // insertText drops "\n" in Copilot's editor, so insert line by line with real line breaks.
     const sel = getSelection();
     sel.selectAllChildren(ed); sel.collapseToEnd();
-    if (ed.innerText.trim()) document.execCommand('insertText', false, '\n\n');
-    if (!document.execCommand('insertText', false, text)) {
-      ed.dispatchEvent(new InputEvent('beforeinput', { inputType: 'insertFromPaste', data: text, bubbles: true, cancelable: true }));
-    }
+    const lines = text.split('\n');
+    const br = () => document.execCommand('insertLineBreak') || document.execCommand('insertParagraph');
+    if (ed.innerText.trim()) { br(); br(); }
+    lines.forEach((line, i) => {
+      if (i) br();
+      if (line) document.execCommand('insertText', false, line);
+    });
   }
 
   let menu = null;
