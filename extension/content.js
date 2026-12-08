@@ -34,9 +34,32 @@
     if (area === 'sync') {
       for (const [k, { newValue }] of Object.entries(changes)) settings[k] = newValue;
       render();
+      if (changes.mode) { document.querySelectorAll('[data-ct-composer]').forEach(e => e.removeAttribute('data-ct-composer')); setTimeout(tagComposers, 100); }
     }
     if (area === 'local' && changes.themeCss) rules.textContent = changes.themeCss.newValue || '';
   });
+
+  // Copilot paints its message boxes with a fixed color. Tag the painted wrappers
+  // around each text input so theme.css can recolor them.
+  const lum = c => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return null;
+    const [r, g, b, a = 1] = m.map(Number); return a < 0.05 ? null : (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  function tagComposers() {
+    if (!settings.enabled) return;
+    const want = settings.mode === 'dark' || (settings.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    for (const ed of document.querySelectorAll('[contenteditable="true"], textarea')) {
+      let el = ed.parentElement;
+      for (let i = 0; el && el !== document.body && i < 8; i++, el = el.parentElement) {
+        if (el.hasAttribute('data-ct-composer')) continue;
+        const l = lum(getComputedStyle(el).backgroundColor);
+        if (l === null) continue;
+        if ((want === 'light' && l < 0.5) || (want === 'dark' && l > 0.5)) el.setAttribute('data-ct-composer', '');
+      }
+    }
+  }
+  let tagTimer = 0;
+  new MutationObserver(() => { if (!tagTimer) tagTimer = setTimeout(() => { tagTimer = 0; tagComposers(); }, 400); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(tagComposers, 1500);
 
   // The page may re-create <head>/<body> content; re-append if something moves our styles.
   new MutationObserver(() => { if (settings.enabled && root.lastElementChild !== rules) attach(); })

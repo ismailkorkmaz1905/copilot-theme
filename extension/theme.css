@@ -1,4 +1,4 @@
-/* theme-version: 1 */
+/* theme-version: 2 */
 /* Copilot Theme rules. Colors come from --rw-* variables set by the extension. */
 :root,
 .fui-FluentProvider {
@@ -129,4 +129,27 @@ textarea,
   background: var(--rw-bubble) !important;
   color: var(--rw-text) !important;
   border-radius: var(--radius) !important;
+}
+
+/* Message boxes: tagged by the extension (data-ct-composer) because Copilot
+   paints them with a fixed dark color that ignores the theme tokens. */
+[data-ct-composer] {
+  background-color: var(--rw-surface) !important;
+  color: var(--rw-text) !important;
+  border-color: var(--rw-border) !important;
+}
+[data-ct-composer] [contenteditable="true"],
+[data-ct-composer] textarea,
+[data-ct-composer] [placeholder] {
+  color: var(--rw-text) !important;
+}
+
+/* Selected tabs (Recent / Outputs / Home / Code): keep text readable on the pill */
+[role="tab"][aria-selected="true"],
+[role="tab"][aria-selected="true"] * {
+  color: var(--rw-text) !important;
+}
+[role="tab"][aria-selected="true"]::before,
+[role="tab"][aria-selected="true"]::after {
+  background-color: var(--rw-surface) !important;
 }
