@@ -7,8 +7,8 @@
   const css = document.createElement('style');
   css.id = 'ct-pl-style';
   css.textContent = `
-  .ct-pl-btn { position: absolute; top: 10px; right: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 6px;
-    height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--rw-border, #ccc);
+  .ct-pl-btn { position: fixed; z-index: 2147482000; display: inline-flex; align-items: center; gap: 6px;
+    height: 24px; padding: 0 10px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 1px solid var(--rw-border, #ccc);
     background: var(--rw-surface, #fff); color: var(--rw-text, #222); font: 500 12px/1 var(--ui-font, system-ui); cursor: pointer; opacity: .85; }
   .ct-pl-btn:hover { opacity: 1; border-color: var(--rw-accent, #0A7E8C); color: var(--rw-accent, #0A7E8C); }
   .ct-pl-menu { position: fixed; z-index: 2147483000; width: 340px; max-height: 360px; overflow: auto; padding: 6px;
@@ -83,13 +83,23 @@
   document.addEventListener('mousedown', e => { if (menu && !menu.contains(e.target) && !e.target.closest('.ct-pl-btn')) closeMenu(); }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); }, true);
 
+  // One floating button per message box, placed just above its top-right corner,
+  // so it never covers Copilot's own controls inside the box.
+  const buttons = new Map();   // editor -> button
+  function place(ed, btn) {
+    const r = boxOf(ed).getBoundingClientRect();
+    const hidden = !ed.isConnected || ed.offsetParent === null || r.width < 200 || r.bottom < 0 || r.top > innerHeight;
+    btn.style.display = hidden ? 'none' : '';
+    if (hidden) return;
+    btn.style.top = Math.max(4, r.top - 30) + 'px';
+    btn.style.left = (r.right - btn.offsetWidth - 16) + 'px';
+  }
   function attachButtons() {
-    if (!enabled) { document.querySelectorAll('.ct-pl-btn').forEach(b => b.remove()); return; }
+    if (!enabled) { buttons.forEach(b => b.remove()); buttons.clear(); closeMenu(); return; }
     if (!css.isConnected) document.documentElement.appendChild(css);
+    for (const [ed, btn] of buttons) if (!ed.isConnected) { btn.remove(); buttons.delete(ed); }
     for (const ed of editors()) {
-      const box = boxOf(ed);
-      if (!box || box.querySelector(':scope > .ct-pl-btn')) continue;
-      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      if (buttons.has(ed)) continue;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ct-pl-btn';
@@ -97,9 +107,15 @@
       btn.textContent = 'Prompts';
       btn.onmousedown = e => e.preventDefault();          // keep the editor's focus and caret
       btn.onclick = e => { e.preventDefault(); e.stopPropagation(); menu ? closeMenu() : openMenu(btn, ed); };
-      box.appendChild(btn);
+      document.documentElement.appendChild(btn);
+      buttons.set(ed, btn);
     }
+    buttons.forEach((btn, ed) => place(ed, btn));
   }
+  const reposition = () => buttons.forEach((btn, ed) => place(ed, btn));
+  addEventListener('resize', reposition);
+  addEventListener('scroll', reposition, true);
+  setInterval(reposition, 700);
 
   chrome.storage.local.get({ prompts: null }, s => { prompts = s.prompts || CT_SEED_PROMPTS; attachButtons(); });
   chrome.storage.sync.get({ enabled: true, promptButton: true }, s => { enabled = s.enabled && s.promptButton; attachButtons(); });
