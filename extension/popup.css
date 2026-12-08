@@ -32,3 +32,6 @@ select { width: 100%; padding: 6px 8px; border: 1px solid #C7E2E2; border-radius
 .fresh[hidden] { display: none; }
 .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .nomb { margin-bottom: 0; }
+#modelChain { width: 100%; padding: 6px 8px; border: 1px solid #C7E2E2; border-radius: 8px; font: inherit; color: inherit; }
+#modelChain:focus { outline: none; border-color: #0A7E8C; }
+.small { font-size: 11px; color: #53616C; margin-top: 5px; line-height: 1.35; }

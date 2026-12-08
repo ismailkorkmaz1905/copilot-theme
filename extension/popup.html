@@ -19,12 +19,9 @@
     <label class="custom"><input type="color" id="custom"> Custom color</label>
   </section>
   <section>
-    <div class="label">Model on new chat</div>
-    <select id="autoModel">
-      <option value="Opus 5.5">Opus 5.5</option>
-      <option value="Sonnet 5.5">Sonnet 5.5</option>
-      <option value="">Off (leave Copilot's choice)</option>
-    </select>
+    <div class="label">Models on new chat, in order</div>
+    <input id="modelChain" type="text" spellcheck="false" placeholder="Off">
+    <div class="small">First available wins; greyed-out models are skipped for the day. Comma separated, empty = off.</div>
   </section>
   <section>
     <div class="row"><span class="label nomb">Prompt button on message box</span>

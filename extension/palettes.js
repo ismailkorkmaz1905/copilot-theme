@@ -1,5 +1,5 @@
 // Shared by content script and popup.
-const CT_DEFAULTS = { enabled: true, mode: 'light', accent: 'turquoise', custom: '#0A7E8C', autoModel: 'Opus 5.5', promptButton: true };
+const CT_DEFAULTS = { enabled: true, mode: 'light', accent: 'turquoise', custom: '#0A7E8C', modelChain: 'Opus 5.5, Sonnet 5.5, GPT-6.2 Sol', promptButton: true };
 
 const CT_BASE = {
   light: { text: '#16212B', text2: '#53616C' },

@@ -1,99 +1,109 @@
-// Picks the preferred model in Copilot's model picker when a page or a new chat opens.
+// Picks a model in Copilot's model picker when a page or a new chat opens.
+// It walks a fallback chain (e.g. Opus 5.5 -> Sonnet 5.5 -> GPT-6.2 Sol): a model that is greyed out
+// (for example when today's priority access is used up) is skipped for the rest of the day.
 // It acts once per page/route, so a model you pick by hand afterwards is respected.
 (() => {
   if (window !== window.top) return;
-  const MODEL_RE = /^(auto|opus|sonnet|haiku|fable|gpt|claude|o\d)/i;
+  const LABEL_RE = /^(auto|quick|think|opus|sonnet|haiku|fable|gpt|claude|o\d)/i;
   const ITEM_SEL = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"]';
+  const PROVIDER = [[/opus|sonnet|haiku|fable|claude/i, /anthropic|claude/i], [/gpt|o\d/i, /openai|gpt/i]];
   const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  const low = e => norm(e.innerText).toLowerCase();
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const visible = e => e.offsetParent !== null || e.getClientRects().length > 0;
+  const items = () => [...document.querySelectorAll(ITEM_SEL)].filter(visible);
+  const isDisabled = e => e.getAttribute('aria-disabled') === 'true' || e.hasAttribute('disabled') ||
+    e.getAttribute('data-disabled') === 'true' || /disabled/i.test(e.className);
+  const isSubmenu = e => e.hasAttribute('aria-haspopup') || e.getAttribute('aria-expanded') !== null;
+  const today = () => new Date().toISOString().slice(0, 10);
 
-  let preferred = '';
+  let chain = [];
   let doneFor = null;   // route we already handled
   let running = false;
   const attempts = {};  // route -> tries, so a missing menu item can't cause a click loop
 
+  // Models found greyed out today are skipped until tomorrow.
+  const unavailable = () => { try { const u = JSON.parse(sessionStorage.ctUnavailable || '{}'); return u.day === today() ? u : { day: today(), m: [] }; } catch { return { day: today(), m: [] }; } };
+  const markUnavailable = m => { const u = unavailable(); if (!u.m.includes(m)) u.m.push(m); sessionStorage.ctUnavailable = JSON.stringify(u); };
 
-  const PROVIDER = [[/opus|sonnet|haiku|fable|claude/i, 'anthropic'], [/gpt|o\d/i, 'openai']];
-  const visible = e => e.offsetParent !== null || e.getClientRects().length > 0;
-  const items = () => [...document.querySelectorAll(ITEM_SEL)].filter(visible);
+  function hover(e) {
+    e.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+    e.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+  }
+  const escape = () => document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
 
-  // Copilot's menu has top-level entries such as "Auto", "Opus 5.5 Anthropic", "GPT OpenAI";
-  // a provider entry opens a submenu with the actual models. Walk at most 3 levels.
-  async function choose(picker, want) {
-    const provider = (PROVIDER.find(([re]) => re.test(want)) || [])[1];
-    const clicked = new Set();
-    for (let level = 0; level < 3; level++) {
-      let pick = null;
-      for (let j = 0; j < 20 && !pick; j++) {
-        await sleep(100);
-        const list = items().filter(e => !clicked.has(e));
-        const exact = list.filter(e => norm(e.innerText).toLowerCase() === want);
-        const radios = list.filter(e => /radio|option/.test(e.getAttribute('role')) && norm(e.innerText).toLowerCase().startsWith(want));
-        const contains = list.filter(e => norm(e.innerText).toLowerCase().includes(want));
-        const byProvider = provider ? list.filter(e => norm(e.innerText).toLowerCase().includes(provider)) : [];
-        pick = exact[0] || radios[0] || contains[0] || byProvider[0] || null;
+  // The model item: its text starts with the model name and it does not open a submenu.
+  const modelItem = want => items().find(e => low(e).startsWith(want) && !isSubmenu(e));
+
+  // Try one model with the menu already open. Returns 'ok', 'disabled' or 'missing'.
+  async function tryModel(picker, want) {
+    const providerRe = (PROVIDER.find(([re]) => re.test(want)) || [])[1];
+    for (let step = 0; step < 3; step++) {
+      let item = null;
+      for (let j = 0; j < 10 && !item; j++) { item = modelItem(want); if (!item) await sleep(100); }
+      if (item) {
+        if (isDisabled(item)) return 'disabled';
+        hover(item); item.click();
+        await sleep(350);
+        return low(picker).startsWith(want) ? 'ok' : 'missing';
       }
-      if (!pick) break;
-      clicked.add(pick);
-      pick.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
-      pick.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
-      pick.click();
+      // Not visible yet: open the provider's submenu (e.g. "Claude / Anthropic", "GPT-6.2 Sol / OpenAI").
+      const sub = items().find(e => isSubmenu(e) && (providerRe ? providerRe.test(low(e)) : low(e).includes(want)));
+      if (!sub) return 'missing';
+      hover(sub); sub.click();
       await sleep(300);
-      if (norm(picker.innerText).toLowerCase().startsWith(want)) {
-        // Close the menu if a submenu left it open.
-        if (items().length) document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-        return true;
-      }
     }
-    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    return false;
+    return 'missing';
   }
 
   function findPicker() {
-    const cands = document.querySelectorAll('button, [role="button"], [role="combobox"]');
-    for (const el of cands) {
+    for (const el of document.querySelectorAll('button, [role="button"], [role="combobox"]')) {
       const t = norm(el.innerText);
-      if (t.length && t.length < 30 && MODEL_RE.test(t) && el.offsetParent !== null) return el;
+      if (t.length && t.length < 30 && LABEL_RE.test(t) && el.offsetParent !== null) return el;
     }
     return null;
   }
 
   async function ensureModel() {
-    if (!preferred || running) return;
+    if (!chain.length || running) return;
     const route = location.pathname + location.hash;
     if (doneFor === route || (attempts[route] || 0) >= 3) return;
     attempts[route] = (attempts[route] || 0) + 1;
     running = true;
     try {
-      for (let i = 0; i < 40; i++) {              // wait up to ~10 s for the picker
-        const picker = findPicker();
-        if (picker) {
-          const want = preferred.toLowerCase();
-          if (norm(picker.innerText).toLowerCase().startsWith(want)) { doneFor = route; return; }
-          picker.click();
-          await choose(picker, want);
-          doneFor = route;
-          return;
-        }
-        await sleep(250);
+      let picker = null;
+      for (let i = 0; i < 40 && !picker; i++) { picker = findPicker(); if (!picker) await sleep(250); }  // wait up to ~10 s
+      if (!picker) return;
+      const skip = unavailable().m;
+      const wants = chain.map(m => m.toLowerCase()).filter(m => !skip.includes(m));
+      if (!wants.length) { doneFor = route; return; }
+      if (low(picker).startsWith(wants[0])) { doneFor = route; return; }   // already the best available model
+      picker.click();
+      await sleep(300);
+      for (const want of wants) {
+        const r = await tryModel(picker, want);
+        if (r === 'ok') break;
+        if (r === 'disabled') markUnavailable(want);
+        if (low(picker).startsWith(want)) break;
       }
+      if (items().length) escape();
+      doneFor = route;
     } finally { running = false; }
   }
 
-  chrome.storage.sync.get({ autoModel: 'Opus 5.5' }, s => { preferred = s.autoModel; ensureModel(); });
+  const parse = v => (Array.isArray(v) ? v : String(v || '').split(',')).map(norm).filter(Boolean);
+  chrome.storage.sync.get({ modelChain: CT_DEFAULTS.modelChain }, s => { chain = parse(s.modelChain); ensureModel(); });
   chrome.storage.onChanged.addListener((c, area) => {
-    if (area === 'sync' && c.autoModel) { preferred = c.autoModel.newValue || ''; doneFor = null; ensureModel(); }
+    if (area === 'sync' && c.modelChain) { chain = parse(c.modelChain.newValue); doneFor = null; ensureModel(); }
   });
 
   // Copilot is a single-page app: watch for route changes (new chat, project, etc.).
   let last = location.href;
-  setInterval(() => {
-    if (location.href !== last) { last = location.href; ensureModel(); }
-  }, 500);
+  setInterval(() => { if (location.href !== last) { last = location.href; ensureModel(); } }, 500);
   // A new chat can also open without a URL change; re-check when the picker shows "Auto" again.
   let pending = 0;
   new MutationObserver(() => {
-    if (pending || running || !preferred) return;
+    if (pending || running || !chain.length) return;
     pending = setTimeout(() => {
       pending = 0;
       const p = findPicker();

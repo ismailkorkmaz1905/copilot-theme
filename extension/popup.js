@@ -14,7 +14,7 @@ function paint() {
   for (const b of $('mode').children) b.classList.toggle('on', b.dataset.v === s.mode);
   for (const b of $('accent').children) b.classList.toggle('on', b.dataset.v === s.accent);
   $('custom').value = s.custom;
-  $('autoModel').value = s.autoModel;
+  if (document.activeElement !== $('modelChain')) $('modelChain').value = s.modelChain;
   $('promptButton').checked = s.promptButton;
   $('custom').parentElement.classList.toggle('on', s.accent === 'custom');
 }
@@ -26,7 +26,7 @@ $('mode').onclick = e => e.target.dataset.v && save({ mode: e.target.dataset.v }
 $('accent').onclick = e => e.target.dataset.v && save({ accent: e.target.dataset.v });
 $('promptButton').onchange = e => save({ promptButton: e.target.checked });
 $('managePrompts').onclick = () => chrome.runtime.openOptionsPage();
-$('autoModel').onchange = e => save({ autoModel: e.target.value });
+$('modelChain').onchange = e => save({ modelChain: e.target.value.split(',').map(x => x.trim()).filter(Boolean).join(', ') });
 $('custom').oninput = e => save({ accent: 'custom', custom: e.target.value });
 // ---- version info ----
 const running = chrome.runtime.getManifest().version;
