@@ -41,7 +41,7 @@
       const bg = getComputedStyle(el).backgroundColor;
       if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return el;
     }
-    return ed.parentElement;
+    return ed.parentElement || null;
   }
 
   function insert(ed, text) {
@@ -70,6 +70,7 @@
   function closeMenu() { menu?.remove(); menu = null; }
   function openMenu(btn, ed) {
     closeMenu();
+    if (!btn?.isConnected || !ed?.isConnected) return;
     menu = document.createElement('div');
     menu.className = 'ct-pl-menu';
     if (!prompts.length) menu.innerHTML = '<div class="ct-pl-empty">No prompts yet.</div>';
@@ -100,8 +101,10 @@
   // so it never covers Copilot's own controls inside the box.
   const buttons = new Map();   // editor -> button
   function place(ed, btn) {
-    const r = boxOf(ed).getBoundingClientRect();
-    const hidden = !ed.isConnected || ed.offsetParent === null || r.width < 200 || r.bottom < 0 || r.top > innerHeight;
+    const box = ed.isConnected ? boxOf(ed) : null;
+    if (!box) { btn.style.display = 'none'; return; }      // message box was removed from the page
+    const r = box.getBoundingClientRect();
+    const hidden = ed.offsetParent === null || r.width < 200 || r.bottom < 0 || r.top > innerHeight;
     btn.style.display = hidden ? 'none' : '';
     if (hidden) return;
     btn.style.top = Math.max(4, r.top - 30) + 'px';
@@ -125,7 +128,10 @@
     }
     buttons.forEach((btn, ed) => place(ed, btn));
   }
-  const reposition = () => buttons.forEach((btn, ed) => place(ed, btn));
+  const reposition = () => buttons.forEach((btn, ed) => {
+    if (!ed.isConnected) { btn.remove(); buttons.delete(ed); return; }
+    place(ed, btn);
+  });
   addEventListener('resize', reposition);
   addEventListener('scroll', reposition, true);
   setInterval(reposition, 700);
