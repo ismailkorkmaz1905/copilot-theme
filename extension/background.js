@@ -1,3 +1,4 @@
+importScripts('prompts-seed.js');   // CT_SEED_PROMPTS
 // Theme rules ship with the extension (theme.css) and are refreshed from GitHub,
 // so style fixes arrive without reinstalling. Only CSS is downloaded, never code.
 const REMOTE = 'https://raw.githubusercontent.com/ismailkorkmaz1905/copilot-theme/main/extension/theme.css';
@@ -30,7 +31,22 @@ async function checkRemote() {
   } catch (e) { /* offline */ }
 }
 
+// New default prompts reach users who already edited their list: add seeds they have not seen yet.
+// A seed the user deleted is not added again (its id stays in seenSeeds).
+async function mergeSeeds() {
+  const { prompts, seenSeeds = [] } = await chrome.storage.local.get(['prompts', 'seenSeeds']);
+  const ids = CT_SEED_PROMPTS.map(p => p.id);
+  if (prompts) {
+    const have = new Set(prompts.map(p => p.id).filter(Boolean));
+    const titles = new Set(prompts.map(p => p.title));
+    const add = CT_SEED_PROMPTS.filter(p => !seenSeeds.includes(p.id) && !have.has(p.id) && !titles.has(p.title));
+    if (add.length) await chrome.storage.local.set({ prompts: [...prompts, ...add] });
+  }
+  await chrome.storage.local.set({ seenSeeds: [...new Set([...seenSeeds, ...ids])] });
+}
+
 chrome.runtime.onInstalled.addListener(async () => {
+  await mergeSeeds();
   await loadBundled();
   await checkRemote();
   chrome.alarms.create('ct-update', { periodInMinutes: 360 });
