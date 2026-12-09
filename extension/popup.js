@@ -30,42 +30,14 @@ $('modelChain').onchange = e => save({ modelChain: e.target.value.split(',').map
 $('custom').oninput = e => save({ accent: 'custom', custom: e.target.value });
 // ---- version info ----
 const running = chrome.runtime.getManifest().version;
-const ZIP = 'https://github.com/ismailkorkmaz1905/copilot-theme/archive/refs/heads/main.zip';
 $('ver').textContent = 'v' + running;
-const newer = (a, b) => {           // is a > b ?
-  const x = a.split('.').map(Number), y = b.split('.').map(Number);
-  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
-  return false;
-};
 function notice(html) { $('notice').innerHTML = html; $('notice').hidden = !html; }
-async function showVersionState() {
+(async () => {
   // Files replaced on disk but the extension not reloaded yet: Chrome still runs the old code.
   try {
     const onDisk = (await (await fetch(chrome.runtime.getURL('manifest.json'))).json()).version;
-    if (onDisk !== running) {
-      return notice(`v${onDisk} is on disk but v${running} is still running. Click the reload arrow on Copilot Theme in <b>chrome://extensions</b>, then reload Copilot.`);
-    }
+    if (onDisk !== running) notice(`v${onDisk} is on disk but v${running} is still running. Click the reload arrow on Copilot Theme in <b>chrome://extensions</b>, then reload Copilot.`);
   } catch (e) {}
-  const st = await chrome.storage.local.get(['latestVersion', 'themeCss', 'remoteStyles', 'stylesUpdatedAt', 'stylesCheckedAt']);
-  const rules = Number(((st.themeCss || '').match(/theme-version:\s*(\d+)/) || [])[1] || 0);
-  $('status').textContent = 'Styles v' + rules;
-  $('status').title = st.stylesCheckedAt ? 'Checked GitHub ' + new Date(st.stylesCheckedAt).toLocaleString() : '';
-  const msgs = [];
-  if (st.latestVersion && newer(st.latestVersion, running)) {
-    msgs.push(`<b>Extension:</b> you are on v${running}, v${st.latestVersion} is available. <a href="${ZIP}" target="_blank">Download</a>, copy its <b>extension</b> folder over your current one, then click the reload arrow in <b>chrome://extensions</b>.`);
-  }
-  if (st.remoteStyles && st.remoteStyles > rules) {
-    msgs.push(`<b>Styles:</b> GitHub has v${st.remoteStyles} but v${rules} is in use. Click <b>Check for updates</b>; if it stays, GitHub may be blocked on this network.`);
-  }
-  notice(msgs.join('<br><br>'));
-  const recent = st.stylesUpdatedAt && Date.now() - st.stylesUpdatedAt < 24 * 3600e3;
-  $('fresh').hidden = !(recent && !msgs.length);
-  if (recent) $('fresh').textContent = `Styles updated to v${rules} on ${new Date(st.stylesUpdatedAt).toLocaleString()}. Reload Copilot if it looks unchanged.`;
-}
-showVersionState();
-chrome.runtime.sendMessage('ct-check', () => showVersionState());   // quiet check on open
-
-$('check').onclick = () => {
-  $('status').textContent = 'Checking...';
-  chrome.runtime.sendMessage('ct-check', () => showVersionState());
-};
+  const { themeCss = '' } = await chrome.storage.local.get('themeCss');
+  $('status').textContent = 'Styles v' + Number((themeCss.match(/theme-version:\s*(\d+)/) || [])[1] || 0) + ' - offline, no auto-update';
+})();
