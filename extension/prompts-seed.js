@@ -28,17 +28,18 @@ Expectations:
   },
   {
     id: 'prepare-for-a-meeting',
+    rev: 2,
     title: 'Prepare for a meeting',
-    text: `Goal: Prepare me for my next meeting.
+    text: `Goal: Prepare me for a meeting about [SUBJECT] [on DATE / with TEAM].
 Context: I want to walk in knowing the status, open points and what I must push for.
-Source: The meeting invite, related emails, chats and files from the last 30 days, and the project log if there is one.
+Source: The meeting invite, related emails, Teams chats and channel messages, earlier meeting recordings and transcripts, and changed files in OneDrive/SharePoint since we last discussed this.
 Expectations:
 - Purpose of the meeting in one sentence.
-- Status since the last meeting: done, in progress, blocked.
+- What happened since we last discussed this: done, in progress, blocked.
 - Open action items per owner.
-- 3 to 5 questions or decisions I should raise.
-- Risks or sensitive points to be careful about.
-Cite the source (email, chat, file) for each point.`
+- Likely questions I'll be asked, with suggested answers.
+- 3 points I should raise, and risks or sensitive points to be careful about.
+Keep it under one page. Link the source for each point. If you find nothing for a section, say so; do not guess.`
   },
   {
     id: 'meeting-notes-from-transcript',
@@ -68,5 +69,48 @@ Expectations:
 - No more than 150 words unless the email needs more.
 - Output: the subject line, then the body as rendered HTML in this chat, ready to copy into Outlook. Inline styles only, no font-family or font-size, no signature block.
 - Do NOT create an Outlook draft and do not save anything to my mailbox.`
+  },
+  {
+    id: 'gather-context-on-a-subject',
+    title: 'Gather all context on a subject',
+    text: `Subject: [SUBJECT]
+
+Goal: Find everything I have access to about this subject so I understand it fully.
+Source: Emails, Teams chats and channel messages, meetings, recordings and transcripts, and files in OneDrive/SharePoint. Look back [90 days] unless older items are clearly relevant.
+Expectations:
+1. Summary: what this is about and where it stands now (5 lines max).
+2. Timeline: key events with dates, newest first.
+3. People involved and their role.
+4. Decisions made, and open questions still unresolved.
+5. Action items: who owes what, by when, and which ones are on me.
+6. Sources: link every item you used.
+If sources conflict, flag it. If you find nothing for a section, say so; do not guess.`
+  },
+  {
+    id: 'pick-up-an-email-thread',
+    title: 'Pick up an email thread',
+    text: `Goal: Help me pick up this email thread: [SUBJECT, or sender + date, or paste the email below]
+Source: The full thread, earlier emails on the same topic, related Teams chats, meetings where it was discussed, and any linked files.
+Expectations:
+1. Reconstruct the full context in a short summary.
+2. What the sender actually needs from me, and by when.
+3. What I already committed to or said earlier on this topic.
+4. Anything I'd be expected to know but might have missed.
+5. A short reply that moves it forward, following the "Emails" rules in OPERATING-MANUAL.md in this project's files. Mark facts you are unsure about with [CHECK]. Output the subject line, then the body as rendered HTML in this chat, inline styles only, no font-family or font-size, no signature block. Do NOT create an Outlook draft.
+Cite sources with links.`
+  },
+  {
+    id: 'catch-up-after-leave',
+    title: 'Catch up after leave',
+    text: `Goal: I was on leave from [START DATE] to [END DATE]. Catch me up on everything that happened while I was away.
+Source: Everything I have access to dated in that period: emails (including meeting recap emails from Fathom or other note takers), Teams chats and channel messages, Teams meeting recordings, transcripts and recaps, and Fathom notes or files in OneDrive/SharePoint. Include items still open from just before my leave.
+Expectations:
+1. Top 5: the most important things I must know first, one line each.
+2. Needs my action: a table with columns Priority (High / Medium / Low) | What | From | Due date | Source link. Highest priority first. Overdue items on top.
+3. Decisions made while I was away that affect me or my work, with the meeting or thread where they were made.
+4. Meetings I missed: one or two lines each, plus anything assigned to me.
+5. FYI: everything else worth knowing, grouped by topic, short.
+6. Threads where someone is still waiting for my reply.
+Rank by importance, not by date. Link every item. Use "not stated" for missing owners or dates. If you find nothing for a section, say so; do not guess.`
   }
 ];
